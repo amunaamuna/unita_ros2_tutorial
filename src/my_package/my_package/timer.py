@@ -1,0 +1,25 @@
+import rclpy
+from rclpy.node import Node
+
+
+def main():
+    rclpy.init()
+    node = Node('timer_node')
+
+    node.create_timer(
+        1.0,
+        lambda: node.get_logger().info('Timer 실행!')
+    )
+
+    try:
+        rclpy.spin(node)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        node.destroy_node()
+        if rclpy.ok():
+            rclpy.shutdown()
+
+
+if __name__ == '__main__':
+    main()
